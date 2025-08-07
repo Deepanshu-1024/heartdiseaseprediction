@@ -1,0 +1,70 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         background-color: #f4f4f9; margin: 40px; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 12px;
+             box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #333; text-align: center; margin-bottom: 25px;}
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; }
+        input, select { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #ccc;
+             border-radius: 6px; font-size: 16px; }
+        button { width: 100%; background-color: #007bff; color: white; padding: 14px; border: none; border-radius: 6px;
+             cursor: pointer; font-size: 18px; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Key Vitals Check</h1>
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" value="54" required>
+            </div>
+            <div class="form-group">
+                <label for="thalach">Maximum Heart Rate Achieved</label>
+                <input type="number" id="thalach" name="thalach" value="150" required>
+            </div>
+             <div class="form-group">
+                <label for="oldpeak">ST Depression</label>
+                <input type="number" step="0.1" id="oldpeak" name="oldpeak" value="1.0" required>
+            </div>
+            <div class="form-group">
+                <label for="cp">Chest Pain Type</label>
+                <select id="cp" name="cp">
+                    <option value="0">Type 0: Typical Angina</option>
+                    <option value="1">Type 1: Atypical Angina</option>
+                    <option value="2">Type 2: Non-anginal Pain</option>
+                    <option value="3">Type 3: Asymptomatic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ca">NuZmber of Major Vessels Blocked</label>
+                <select id="ca" name="ca">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="thal">Thalassemia Defect Type</label>
+                <select id="thal" name="thal">
+                    <option value="1">Type 1: Fixed Defect</option>
+                    <option value="2">Type 2: Reversible Defect</option>
+                    <option value="3">Type 3: Normal</option>
+                </select>
+            </div>
+            <button type="submit">Predict Risk</button>
+        </form>
+    </div>
+</body>
+</html>

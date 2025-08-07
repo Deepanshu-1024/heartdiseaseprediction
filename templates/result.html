@@ -1,0 +1,31 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+        background-color: #f4f4f9; margin: 40px; text-align: center; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 40px; border-radius: 12px;
+             box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #333; }
+        .result-text { font-size: 24px; font-weight: bold; margin: 20px 0; }
+        .high-risk { color: #d9534f; }
+        .low-risk { color: #5cb85c; }
+        a { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #007bff; color: white; 
+            text-decoration: none; border-radius: 6px; }
+        a:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <!-- The 'prediction_text' variable is passed from Flask. The 'safe' filter allows HTML rendering -->
+        {{ prediction_text|safe }}
+        <br>
+        <a href="/">Check Again</a>
+    </div>
+</body>
+</html>
